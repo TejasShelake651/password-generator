@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Password Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Advanced Password Generator</h1>
+            <p class="subtitle">Generate secure passwords with custom rules</p>
+        </div>
+
+        <!-- Password Settings Section -->
+        <div class="panel settings-panel">
+            <h2>Password Settings</h2>
+            
+            <!-- Length Control -->
+            <div class="form-group">
+                <label for="length">Password Length:</label>
+                <div class="length-control">
+                    <input type="range" id="length" min="4" max="128" value="16" class="slider">
+                    <input type="number" id="lengthInput" min="4" max="128" value="16" class="length-input">
+                    <span class="length-display" id="lengthDisplay">16</span>
+                </div>
+            </div>
+
+            <!-- Character Options -->
+            <div class="form-group">
+                <label>Character Options:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="uppercase" checked>
+                        <span class="checkmark"></span>
+                        Uppercase (A-Z)
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="lowercase" checked>
+                        <span class="checkmark"></span>
+                        Lowercase (a-z)
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="numbers" checked>
+                        <span class="checkmark"></span>
+                        Numbers (0-9)
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="symbols" checked>
+                        <span class="checkmark"></span>
+                        Special Symbols (!@#$%^&*)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Count Control -->
+            <div class="form-group">
+                <label for="count">Number of Passwords:</label>
+                <input type="number" id="count" min="1" max="100" value="1" class="input-field">
+            </div>
+
+            <!-- Generate Button -->
+            <button id="generateBtn" class="btn btn-primary">Generate Password(s)</button>
+        </div>
+
+        <!-- Password Display Section -->
+        <div class="panel password-panel" id="passwordPanel" style="display: none;">
+            <h2>Generated Password(s)</h2>
+            
+            <div id="passwordList" class="password-list">
+                <!-- Generated passwords will appear here -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="copyBtn" class="btn btn-secondary">📋 Copy First Password</button>
+                <button id="copyAllBtn" class="btn btn-secondary">📋 Copy All Passwords</button>
+                <button id="downloadBtn" class="btn btn-secondary">💾 Download as File</button>
+            </div>
+        </div>
+
+        <!-- Encryption Options -->
+        <div class="panel encryption-panel">
+            <h2>⚠️ Save Options</h2>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="encryptCheck">
+                    <span class="checkmark"></span>
+                    Basic Encryption (Password protected)
+                </label>
+            </div>
+            <div class="form-group" id="encryptPasswordGroup" style="display: none;">
+                <label for="encryptPassword">Encryption Password:</label>
+                <input type="password" id="encryptPassword" class="input-field" placeholder="Enter encryption password">
+            </div>
+        </div>
+
+        <!-- Strength Checker Section -->
+        <div class="panel strength-panel">
+            <h2>Password Strength Checker</h2>
+            <div class="form-group">
+                <label for="checkPassword">Check Password Strength:</label>
+                <input type="text" id="checkPassword" class="input-field" placeholder="Enter password to check...">
+            </div>
+            <div id="strengthResult" class="strength-result" style="display: none;">
+                <div class="strength-bar">
+                    <div id="strengthFill" class="strength-fill"></div>
+                </div>
+                <div id="strengthText" class="strength-text"></div>
+                <ul id="strengthDetails" class="strength-details"></ul>
+            </div>
+        </div>
+
+        <!-- Feedback/Status Section -->
+        <div id="feedback" class="feedback" style="display: none;">
+            <span id="feedbackText"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
